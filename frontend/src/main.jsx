@@ -38,7 +38,7 @@ function App(){
   async function refresh(){
    if(busy)return;busy=true;
    try{
-    const response=await fetch("/api/readings?limit=120&deviceId="+device,{signal:controller.signal,cache:"no-store"});
+    const response=await fetch("https://solarmonitor-15nt.onrender.com/api/readings?limit=120&deviceId="+device,{signal:controller.signal,cache:"no-store"});
     if(!response.ok)throw new Error("API returned "+response.status);
     const data=await response.json();
     if(!stopped){setRows(data);setError("");setNow(Date.now());}
